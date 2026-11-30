@@ -46,7 +46,6 @@ class DatabaseRepository(IRepository):
         return [Comment(r["id"], r["name"], r["message"]) for r in cursor.fetchall()]
 
     def add(self, comment_id: int, username: str, message: str) -> bool:
-        # типы и длины — None проверяем ПЕРВЫМ
         if not isinstance(comment_id, int) or comment_id <= 0:
             return False
         if username is None or not isinstance(username, str):

@@ -29,14 +29,14 @@ class TestParser(unittest.TestCase):
     def test_parse_page_extracts_comments(self, mock_get):
         mock_get.return_value = _fake_response(self.html)
         comments = self.parser.parse_page("http://example.com/thread")
-        self.assertGreater(len(comments), 0, "Должна быть хотя бы одна запись")
+        self.assertGreater(len(comments), 0)
         first = comments[0]
         self.assertIsInstance(first, Comment)
         self.assertIsInstance(first.id, int)
         self.assertIsInstance(first.name, str)
-        self.assertTrue(len(first.name) > 0, "Имя автора не пустое")
+        self.assertGreater(len(first.name), 0)
         self.assertIsInstance(first.message, str)
-        self.assertTrue(len(first.message) > 0, "Сообщение не пустое")
+        self.assertGreater(len(first.message), 0)
 
     @patch("src.parser.requests.get")
     def test_parse_page_http_error_returns_empty_list(self, mock_get):

@@ -11,7 +11,6 @@ class TestDatabase(unittest.TestCase):
     def tearDown(self):
         self.repository.close()
 
-
     def test_add_success(self):
         self.assertTrue(self.repository.add(213, 'name1', 'message1'))
     def test_add_failure_name_none(self):
