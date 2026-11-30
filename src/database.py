@@ -16,12 +16,6 @@ class DatabaseRepository(IRepository):
             self.connection.close()
             self.connection = None
 
-    def __enter__(self):
-        return self
-
-    def __exit__(self, exc_type, exc, tb):
-        self.close()
-
     def _create_table(self):
         self.connection.execute('''
             CREATE TABLE IF NOT EXISTS comments (

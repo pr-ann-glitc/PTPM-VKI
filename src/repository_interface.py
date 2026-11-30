@@ -4,10 +4,10 @@ from typing import Any
 
 class IRepository(ABC):
     @abstractmethod
-    def get_by_id(self, comment_id: int) -> dict[str, Any] | None:
+    def get_by_id(self, comment_id: int):
         pass
     @abstractmethod
-    def get_by_name(self, username: str) -> dict[str, Any] | None:
+    def get_by_name(self, username: str):
         pass
     @abstractmethod
     def add(self, comment_id: int, username: str, message: str) -> bool:
